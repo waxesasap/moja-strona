@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✔️</title>
+    <link rel="stylesheet" href="wynik.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="check">✓</div>
+
+      <h1>Idealnie! 🎉</h1>
+
+      <div class="info">
+        <h2>Podsumowanie Twoich wyborów:</h2>
+        <p>rodzaj randki: <strong id="pokaz-wybor">...</strong></p>
+        <p>lokalizacja: <strong id="pokaz-miejsce">...</strong></p>
+        <p>kontakt: <strong id="pokaz-kontakt">...</strong></p>
+      </div>
+
+      <div class="footer">
+        <h3>Odezwę się do Ciebie niedługo! 💕</h3>
+        <p>Nie mogę się doczekać naszej randki 🥹</p>
+      </div>
+    </div>
+    <script>
+      // Odbieramy dane ze wszystkich trzech etapów
+      const wyborZPierwszejStrony = localStorage.getItem("decyzjaUzytkownika");
+      const wyborZDrugiejStrony = localStorage.getItem("zapisaneMiejsce");
+      const tekstZTrzeciejStrony = localStorage.getItem("zapisanyKontakt");
+
+      // Wstawiamy pierwszy wybór
+      if (wyborZPierwszejStrony) {
+        document.getElementById("pokaz-wybor").textContent =
+          wyborZPierwszejStrony;
+      }
+
+      // Wstawiamy drugi wybór
+      if (wyborZDrugiejStrony) {
+        document.getElementById("pokaz-miejsce").textContent =
+          wyborZDrugiejStrony;
+      }
+
+      // Wstawiamy wpisany tekst z pola tekstowego
+      if (tekstZTrzeciejStrony) {
+        document.getElementById("pokaz-kontakt").textContent =
+          tekstZTrzeciejStrony;
+      } else {
+        document.getElementById("pokaz-kontakt").textContent =
+          "Nic nie wpisano";
+      }
+    </script>
+  </body>
+</html>

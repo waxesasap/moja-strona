@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💞</title>
+    <link rel="stylesheet" href="kartka.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="hearts">💗💗💗</div>
+      <h1>Kocham cię bardzo</h1>
+      <p>
+        sprawiłaś że jestem najszcześliwszym człowiekiem na świecie!<br /><strong
+          >letsgo! 💞</strong
+        >
+      </p>
+    </div>
+    <script>
+      // konfetti
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.setProperty("--hue", Math.random());
+        confetti.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(confetti);
+      }
+
+      // po 5 sekundach przejście do wybor.html
+      setTimeout(() => {
+        window.location.href = "wybór.html";
+      }, 5000);
+    </script>
+  </body>
+</html>

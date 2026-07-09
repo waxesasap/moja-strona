@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🤗</title>
+    <link rel="stylesheet" href="wybór.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="icon-calendar">📅</div>
+        <h1>Jaki rodzaj randki?</h1>
+        <p>wybierz swój ulubiony</p>
+      </div>
+      <div class="options-grid">
+        <button
+          onclick="wybierz('kolacja🍽️')"
+          class="btn-wybor"
+          data-wybor="kolacja🍽️"
+        >
+          <span class="emoji">🍽️</span>
+          <span class="label">kolacja</span>
+        </button>
+        <button
+          onclick="wybierz('romantyczny spacer🚶🏼‍➡️')"
+          class="btn-wybor"
+          data-wybor="romantyczny spacer🚶🏼‍➡️"
+        >
+          <span class="emoji">🚶🏼‍➡️</span>
+          <span class="label">romantyczny spacer</span>
+        </button>
+        <button
+          onclick="wybierz('cały dzień na tak🗣️')"
+          class="btn-wybor"
+          data-wybor="cały dzień na tak🗣️"
+        >
+          <span class="emoji">🗣️</span>
+          <span class="label">cały dzień na tak</span>
+        </button>
+        <button
+          onclick="wybierz('kino🍿')"
+          class="btn-wybor"
+          data-wybor="kino🍿"
+        >
+          <span class="emoji">🍿</span>
+          <span class="label">kino</span>
+        </button>
+        <button
+          onclick="wybierz('piknik🧺')"
+          class="btn-wybor"
+          data-wybor="piknik🧺"
+        >
+          <span class="emoji">🧺</span>
+          <span class="label">piknik</span>
+        </button>
+        <button
+          onclick="wybierz('wspólne granie🎮')"
+          class="btn-wybor"
+          data-wybor="wspólne granie🎮"
+        >
+          <span class="emoji">🎮</span>
+          <span class="label">wspólne granie</span>
+        </button>
+      </div>
+    </div>
+    <script>
+      // Pobieramy wszystkie przyciski o klasie 'btn-wybor'
+      const przyciski = document.querySelectorAll(".btn-wybor");
+
+      // Przechodzimy pętlą przez każdy przycisk i dodajemy zdarzenie kliknięcia
+      przyciski.forEach((przycisk) => {
+        przycisk.addEventListener("click", function () {
+          // Pobieramy wartość z atrybutu data-wybor (np. "Opcja 1")
+          const wybranaOpcja = this.getAttribute("data-wybor");
+
+          // Zapisujemy tę wartość w pamięci przeglądarki pod kluczem 'decyzjaUzytkownika'
+          localStorage.setItem("decyzjaUzytkownika", wybranaOpcja);
+
+          // Przekierowanie na stronę miejsce.html
+          window.location.href = "miejsce.html";
+        });
+      });
+    </script>
+  </body>
+</html>

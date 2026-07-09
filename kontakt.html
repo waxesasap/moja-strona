@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>😘</title>
+    <link rel="stylesheet" href="kontakt.css" />
+  </head>
+  <body>
+    <div class="background"></div>
+
+    <div class="card">
+      <div class="icon">💗</div>
+
+      <h2>Jak mogę się z Tobą skontaktować?</h2>
+      <p>Podaj numer telefonu lub Instagram.</p>
+
+      <input
+        type="text"
+        id="pole-kontakt"
+        placeholder="Telefon, Instagram..."
+      />
+
+      <button id="btn-kontakt" onclick="wyslij()">Wyślij ✈</button>
+    </div>
+    <script>
+      // Łapiemy przycisk oraz pole tekstowe
+      const przyciskKontakt = document.getElementById("btn-kontakt");
+      const poleTekstowe = document.getElementById("pole-kontakt");
+
+      przyciskKontakt.addEventListener("click", function () {
+        // Pobieramy to, co użytkownik wpisał w pole tekstowe
+        const wpisanyTekst = poleTekstowe.value;
+
+        // Zapisujemy tekst w pamięci przeglądarki
+        localStorage.setItem("zapisanyKontakt", wpisanyTekst);
+
+        // Teleportacja do strony wyniki.html
+        window.location.href = "wynik.html";
+      });
+    </script>
+  </body>
+</html>

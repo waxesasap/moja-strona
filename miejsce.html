@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔜</title>
+    <link rel="stylesheet" href="miejsce.css" />
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div></div>
+        <h1>gdzie powinniśmy pójść?</h1>
+        <p>ty decydujesz</p>
+      </div>
+      <div class="options-grid">
+        <button
+          onclick="miejsce('twój ulubiony spot📌')"
+          class="btn-miejsce"
+          data-miejsce="twój ulubiony spot📌"
+        >
+          <span class="emoji">📌</span>
+          <span class="label">twój ulubiony spot</span>
+        </button>
+        <button
+          onclick="miejsce('decydujemy razem🤝')"
+          class="btn-miejsce"
+          data-miejsce="decydujemy razem🤝"
+        >
+          <span class="emoji">🤝</span>
+          <span class="label">decydujemy razem</span>
+        </button>
+        <button
+          onclick="miejsce('mój ulubiony spot🌟')"
+          class="btn-miejsce"
+          data-miejsce="mój ulubiony spot🌟"
+        >
+          <span class="emoji">🌟</span>
+          <span class="label">mój ulubiony spot</span>
+        </button>
+        <button
+          onclick="miejsce('zaskocz mnie🎲')"
+          class="btn-miejsce"
+          data-miejsce="zaskocz mnie🎲"
+        >
+          <span class="emoji">🎲</span>
+          <span class="label">zaskocz mnie</span>
+        </button>
+      </div>
+    </div>
+    <script>
+      const przyciskiMiejsce = document.querySelectorAll(".btn-miejsce");
+
+      przyciskiMiejsce.forEach((przycisk) => {
+        przycisk.addEventListener("click", function () {
+          const wybraneMiejsce = this.getAttribute("data-miejsce");
+
+          // Zapisujemy pod NOWĄ nazwą klucza
+          localStorage.setItem("zapisaneMiejsce", wybraneMiejsce);
+
+          // Teleportacja do kontaktu
+          window.location.href = "kontakt.html";
+        });
+      });
+    </script>
+  </body>
+</html>

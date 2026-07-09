@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>😊</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/833/833472.png"
+        class="heart"
+        alt="Serce"
+      />
+
+      <h1>Pójdziesz ze mną na randkę💞</h1>
+
+      <div class="buttons"></div>
+      <button id="tak" onclick="tak()">Tak ❤️</button>
+      <button id="nie">nie😥</button>
+    </div>
+    <script>
+      function tak() {
+        window.location.href = "kartka.html";
+      }
+
+      const nie = document.getElementById("nie");
+      const takBtn = document.getElementById("tak");
+
+      let licznik = 0; // ile razy najechano na "nie"
+      const teksty = [
+        "Na pewno? ❤️",
+        "Przemyśl to jeszcze 💞",
+        "co ty teraz Mycha 😍",
+        "Tak ❤️",
+      ];
+
+      nie.addEventListener("mouseenter", () => {
+        // uciekanie przycisku "nie"
+        nie.style.position = "absolute";
+        nie.style.left = Math.random() * (window.innerWidth - 120) + "px";
+        nie.style.top = Math.random() * (window.innerHeight - 60) + "px";
+
+        // powiększanie przycisku "tak" + zmiana tekstu
+        if (licznik < 4) {
+          const nowyRozmiar = 1 + (licznik + 1) * 0.3;
+          takBtn.style.transform = `scale(${nowyRozmiar})`;
+          takBtn.textContent = teksty[licznik];
+          licznik++;
+        }
+      });
+    </script>
+  </body>
+</html>
